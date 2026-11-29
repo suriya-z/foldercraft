@@ -1,6 +1,6 @@
 ---
 name: foldercraft
-description: Design a process, idea or body of knowledge into an ICM (Interpretable Context Methodology) workspace, where folder structure is the agent architecture, or restructure an existing folder, repo or vault into one. Use for "make this an ICM", "ICM this", "build me a workspace", "structure this for agents", "map this repo", "audit this folder", "what would a change hit", a second brain, team brain or context map.
+description: Design a process, idea or body of knowledge into an ICM (Interpretable Context Methodology) workspace, where folder structure is the agent architecture, or restructure an existing folder, repo or vault into one. The point is that an agent finds what it needs from a small map instead of searching the whole folder. Use for "make this an ICM", "ICM this", "my agent wastes time searching this folder", "make this folder easy for agents", "build me a workspace", "structure this for agents", "map this repo", "audit this folder", "what would a change hit", a second brain, team brain or context map.
 license: MIT
 ---
 
