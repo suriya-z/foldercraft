@@ -16,6 +16,7 @@ workspace/
 │  ├─ 01_research/   {CONTEXT.md, references/, output/}
 │  ├─ 02_draft/      {CONTEXT.md, references/, output/}
 │  └─ 03_publish/    {CONTEXT.md, references/, output/}
+├─ runs/                   finished runs, one folder each
 ├─ _shared/                factory: voice.md, design-system.md
 ├─ _tools/                 scripts the stages call
 └─ setup/questionnaire.md  configures the factory once
@@ -25,6 +26,7 @@ workspace/
 - Handoff = one stage's `output/` is the next stage's input. A person (or the stage's named check) reads the file in between; the next stage reads whatever is there.
 - Each contract carries a "load this / do NOT load that" inputs list.
 - `status` is answered by scanning `stages/*/output/` for files and any `check.md` verdicts.
+- One run in flight: a stage's `output/` holds only the current run. When the last check passes, move that run's outputs to `runs/<run-id>/` (a date or the unit's own id: `runs/2026-11-30/`, `runs/issue-41/`), so an old run is never read as this run's input. If runs must overlap, every output file name carries the run id instead.
 - Stage boundaries sit where the person naturally pauses to check. Surfacing the judgment call (an outline, a structural plan) as an editable file *before* the expensive downstream work is the whole trick: correction is cheapest at the earliest check.
 - Several pipelines that share one brand or voice (an Umbrella) each keep their own entry file and share no state except the factory at the root. The root entry file routes by task ("a weekly newsletter: 03; a client proposal: 05") and holds nothing else.
 
