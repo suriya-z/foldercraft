@@ -1,4 +1,4 @@
-# icm-workspace
+# foldercraft
 
 An agent skill that designs any process, idea, or problem into an **ICM workspace** (folder structure as agent architecture), or restructures an existing folder, repo, or vault into one. It follows the open [Agent Skills](https://agentskills.io) format, so it works in any agent that reads `SKILL.md` (Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot and others).
 
@@ -10,7 +10,7 @@ ICM (Interpretable Context Methodology) replaces orchestration code with structu
 
 This is a derivative of [RinDig/icm-architect](https://github.com/RinDig/icm-architect) by Jake Van Clief, used under the MIT license (see `LICENSE`). Changes from the original:
 
-- Renamed to `icm-workspace`.
+- Renamed to `foldercraft`.
 - Video and script-production examples replaced with neutral ones (a report pipeline, a newsletter, a client proposal).
 - The transcripts-to-lectures variant of the Knowledge bundle is removed, with its quote checker and six templates.
 - Name-drops, slogans and a third-party tool tip are removed. The method, the five forms and the remaining templates and scripts are otherwise unchanged.
@@ -30,9 +30,9 @@ The workspaces it builds are plain folders and markdown with `AGENTS.md` as the 
 
 ## Install
 
-Keep the folder named `icm-workspace`: a skill's name must match its folder.
+Keep the folder named `foldercraft`: a skill's name must match its folder.
 
-| Agent | Put the `icm-workspace/` folder in |
+| Agent | Put the `foldercraft/` folder in |
 |---|---|
 | Claude Code | `~/.claude/skills/` or `.claude/skills/` in a project |
 | Claude apps | zip the folder (the folder itself is the zip root) and upload it under Customize → Skills |
