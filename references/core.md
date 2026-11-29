@@ -1,6 +1,6 @@
 # ICM Core
 
-The detail behind the invariants, from the ICM paper (arXiv:2603.16021) and production workspaces. Read this when writing contracts, arguing a structural call, or checking a workspace against the method.
+The detail behind the invariants, from the ICM paper (arXiv:2603.16021). Read this when writing contracts, arguing a structural call, or checking a workspace against the method.
 
 Contents: Five-layer hierarchy · Contract format · Naming · Library rules · Keeping steps small
 

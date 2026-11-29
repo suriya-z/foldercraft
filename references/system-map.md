@@ -8,7 +8,7 @@ Do not restate the invariants or the other forms. Those live in `SKILL.md` and `
 
 The user wants to work on a tree they do not hold in their head: "map this repo," "audit this folder," "what would a change hit," "make this editable for the next agent." The tree may be code, markdown, or both.
 
-Do **not** use this form when they want a repeating production line (Pipeline), a company or team graph (Context map), or a model of how someone thinks or the ideas behind the code laid out to teach from (Knowledge bundle).
+Do **not** use this form when they want a repeating production line (Pipeline), a company or team graph (Context map), or a model of how someone thinks (Knowledge bundle).
 
 If the tree is small enough that one `CONTEXT.md` plus an index answers "what is X" and "what else moves," stop there. Do not scaffold `objects/` / `processes/` / `effects/` for a dozen files.
 
@@ -53,8 +53,6 @@ This pipeline replaces Build mode steps 1 and 3 to 5; it never moves the subject
 ### 0 — Inventory, do not write cards
 
 List the tree. Classify each area: catalog / contract / factory / product / dead (Restructure mode). Infer nouns (types, durable files, note kinds) and verbs (movements that repeat). Mark universe. Present the proposed tree and cluster list. Get approval.
-
-On a code-heavy tree, an AST graph tool (e.g. `graphify extract --code-only`: local, no model) can draft the inventory. Its EXTRACTED edges carry `file L<line>` and can seed citations and Hits; INFERRED edges are proposals that pass a check. Never paste its report into a card, or install its assistant hooks in the workspace. On private material add `--backend ollama` and set `GRAPHIFY_QUERY_LOG_DISABLE=1`.
 
 ### 1 — Catalog
 

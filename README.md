@@ -11,7 +11,9 @@ ICM (Interpretable Context Methodology) replaces orchestration code with structu
 This is a derivative of [RinDig/icm-architect](https://github.com/RinDig/icm-architect) by Jake Van Clief, used under the MIT license (see `LICENSE`). Changes from the original:
 
 - Renamed to `icm-workspace`.
-- Video and script-production examples replaced with neutral ones (a report pipeline, a newsletter, a client proposal). The method, forms, templates and scripts are otherwise unchanged.
+- Video and script-production examples replaced with neutral ones (a report pipeline, a newsletter, a client proposal).
+- The transcripts-to-lectures variant of the Knowledge bundle is removed, with its quote checker and six templates.
+- Name-drops, slogans and a third-party tool tip are removed. The method, the five forms and the remaining templates and scripts are otherwise unchanged.
 
 ## What it does
 
@@ -20,7 +22,7 @@ Two modes:
 - **Build**: extracts the structure already present in how you describe your work (the stages, the checks, what's stable vs. per-run), picks a form, and scaffolds the smallest workspace that carries it.
 - **Restructure**: audits an existing folder, classifies every file (catalog / contract / factory / product / dead), finds what points at each one, proposes a migration map for approval, then migrates and validates.
 
-Every ICM is built from three primitives: a **sequence** (numbered steps, each one's output the next one's input), a **shelf** (a folder of same-shaped files), and a **catalog** (a small file that points down). The forms are recipes over them: **Pipeline**, **Record library**, **Knowledge bundle** (including one built from transcripts and research, with every quote checked against its source), **Context map**, and **System map**. They nest.
+Every ICM is built from three primitives: a **sequence** (numbered steps, each one's output the next one's input), a **shelf** (a folder of same-shaped files), and a **catalog** (a small file that points down). The forms are recipes over them: **Pipeline**, **Record library**, **Knowledge bundle**, **Context map**, and **System map**. They nest.
 
 Every step ends at a **check** (a person, a script, or a small model) so a wrong turn is caught before the next step amplifies it. Every result is validated with the **walk test**: an agent with no memory must orient, act, and report status from the files alone.
 
@@ -46,6 +48,6 @@ Then ask your agent to "ICM this", "structure this for agents", or "build me a w
 - `SKILL.md`: the method. Load it first; it routes to the rest.
 - `references/`: the detail, read only when a step needs it.
 - `assets/templates/`: blank starters a workspace copies.
-- `scripts/`: optional standard-library Python 3 that a workspace copies into `_tools/`. They check that links and input paths resolve, draw a workspace as one interactive graph, generate indexes, and check quotes against their sources. An agent without a shell can skip them.
+- `scripts/`: optional standard-library Python 3 that a workspace copies into `_tools/`. They check that links and input paths resolve, draw a workspace as one interactive graph, and generate indexes. An agent without a shell can skip them.
 
 MIT licensed, like the original and the protocol it serves.
