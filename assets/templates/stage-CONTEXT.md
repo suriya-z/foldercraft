@@ -10,6 +10,8 @@ One job: {the single thing this stage does}.
 
 Do NOT load: {what an eager agent would pull in by mistake: other stages' references, earlier runs, all of `_shared/`}.
 
+Skills and tools: {each skill or MCP server this step uses, with the moment it comes in, such as "the pdf skill, to read the source files"; or "none". Leave out anything this step does not use.}
+
 ## Process
 1. If an input is missing or empty, stop and name it.
 2. {The transformation, within the reference constraints. A step that is code gives its command, run from the workspace root: Run `python -I _tools/{script}.py {args}`.}

@@ -37,6 +37,8 @@ One job: produce a draft of the report from this run's research.
 
 Do NOT load: the other stages' references, past runs, everything in `_shared/`.
 
+Skills and tools: none.
+
 ## Process
 1. If an input is missing or empty, stop and name it.
 2. Write the draft in the order structure.md sets out, in the tone voice.md describes.
@@ -52,6 +54,7 @@ A person reads the draft and confirms the argument still runs in the order the r
 Rules for contracts:
 
 - Inputs are precise paths in backticks, grouped as working (this run) and reference (every run).
+- A skill or MCP server a step uses is named in that step's contract, beside the moment it comes in, so the agent reaches for it there and nowhere else. One that every step uses is named once, in the entry file.
 - The process is a short numbered list. Constraints live in L3 files and are pointed to, not copied in. A step that is code gives the command for it.
 - Run commands from the workspace root and begin them with `python -I`. Isolated mode stops a file planted next to the script from being imported in place of a real module. Write `python3` or `py` where that is the interpreter's name.
 - There is exactly one check, described as an action that someone, a script or a small model carries out. "Review it" is not a check.
@@ -64,6 +67,7 @@ Rules for contracts:
 - Folders whose names start with an underscore are about the workspace rather than part of the work, and they sort first: `_shared/` (the factory), `_templates/`, `_tools/` (the scripts), `_meta/` (the schema and other rules), `_archive/`.
 - Records and nodes use kebab-case slugs when machines mostly read them, or Title Case for files a person looks through daily, as in an Obsidian vault. Settle on one for the whole workspace and record it in the schema: a schema that names files one way while the files drift another is the commonest way these structures decay.
 - A content file may start with its type: `data-customer-list.md`.
+- Files a run creates carry their state or date in the name: `api-auth-guide-draft.md`, `api-auth-guide-v2.md`, `2026-03-launch-week.md`. The patterns go in the entry file's "Names for new files" table, so an agent asked for "the v2" or "March's post" opens the file by its name instead of searching for it.
 - Templates are blank, named after what they produce, and kept together: `_templates/pilot-brief.md`.
 
 ## Catalog and shelf rules

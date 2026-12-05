@@ -13,6 +13,15 @@
 | `_tools/` | scripts the stages run; `links.py` checks every link and input path |
 | `setup/` | one-time setup of the factory |
 
+## Names for new files
+
+| What | Pattern | Example |
+|---|---|---|
+| {a kind of output} | `{topic}-{state}.md`, state is draft, v2, v3 or final | `api-auth-guide-draft.md` |
+| {a dated item} | `{yyyy-mm}-{topic}.md` | `2026-03-launch-week.md` |
+
+Name every new file by these patterns, so a request such as "the v2 of the auth guide" leads straight to its file without a search.
+
 ## What to do next
 
 | When | Go to | Stop at |

@@ -70,10 +70,10 @@ Listen for the verb behind the artifact. "A proposal" is a document; "getting a 
 
 **4. Write the routing and the contracts.**
 
-- `AGENTS.md` at the root, from `assets/templates/entry.md`: what this is, and the routing table. Delete every row that names a folder this workspace does not have, so no `setup/` row without a `setup/` folder. A pipeline keeps its `runs/` row: that folder appears when the first run finishes.
+- `AGENTS.md` at the root, from `assets/templates/entry.md`: what this is, the routing table, and the name patterns for files the work creates. Delete every row that names a folder this workspace does not have, so no `setup/` row without a `setup/` folder. A pipeline keeps its `runs/` row: that folder appears when the first run finishes.
 - For every agent the owner works with that expects another file name, a one-line pointer file; the agent you are running in always counts ([references/core.md](references/core.md), Names).
 - A root `CONTEXT.md` describing the pipeline or schema, linked from the entry file.
-- A `CONTEXT.md` in every working folder, listing inputs as precise paths in backticks, grouped as working (this run) and reference (every run).
+- A `CONTEXT.md` in every working folder, listing inputs as precise paths in backticks, grouped as working (this run) and reference (every run), and naming any skill or MCP server that step uses.
 - `setup/questionnaire.md` if the factory has to be configured for each user.
 
 **5. Check the result with the walk test** further down.
