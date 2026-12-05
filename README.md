@@ -50,26 +50,29 @@ Everything is plain folders and markdown, so nothing depends on one vendor.
 
 ## What testing shows
 
-These results are from a 52-file shared folder of about 12,000 words, seeded with stale duplicates and conflicting facts. An earlier version of foldercraft recrafted it, then a small model (Claude Haiku) answered six lookup questions cold, twice on each folder.
+The test folder was a shared drive that grew without a plan: 200 markdown files, about 42,000 words, spread over 41 folders with names like `notes (3) 14.md`, `New folder (2)/` and `Copy of rates.md`. Every key fact had an old version and a current one: three rate cards and an unapproved draft, a rejected refund policy, a kickoff date that moved, an account lead who changed.
 
-| | Untouched | Recrafted |
-|---|---|---|
-| Correct answers | 6/6, 6/6 | 6/6, 6/6 |
-| Stale files opened | 2, 3 | 0, 0 |
-| Content read from the folder (approx. tokens) | 5,000, 6,500 | 5,300, 5,300 |
-| Turns (model calls) | 6, 6 | 7, 5 |
-| Tokens billed for the whole session | 806k, 811k | 956k, 680k |
+Claude Sonnet recrafted a copy with foldercraft, without seeing the questions. Then a small model (Claude Haiku) answered the same eight lookup questions cold, three times on each folder, with identical prompts.
+
+| Average per session | Untouched | Recrafted | Change |
+|---|---|---|---|
+| Tokens billed | 1.33M (0.94M to 1.89M) | 0.99M (0.94M to 1.10M) | **25% fewer** |
+| Model turns | 8.3 | 6.3 | 24% fewer |
+| Tool calls | 13 | 6.3 | **51% fewer** |
+| Folder text read | 53k characters | 38k characters | 28% less |
+| Correct answers | 8/8 every run | 8/8 every run | same |
 
 What this shows:
 
-- **Stale files stopped being opened.** Every run on the untouched folder opened outdated versions; no run on the recrafted folder did.
-- **There is no token saving at this size.** Every turn re-sends the session's fixed context, so the number of turns drives the bill. What the agent read from the folder was 4% to 6% of the tokens billed. With about 50 well-named files, a plain file listing is already a decent index.
-- **Recrafting costs something once.** It took 1.7 to 2.0 million tokens on Claude Sonnet for this folder.
-- **Nothing was lost.** Every original file survived, and the only edits were path updates.
+- **Fewer tokens, because fewer turns.** Every turn re-sends the session's fixed context, about 150k tokens here, so a turn saved is worth far more than a file not read. With a map, the agent opens the one file that answers the question (`_shared/rate-card.md`) instead of searching the whole drive for it.
+- **Steadier cost.** The most expensive recrafted session cost 1.10M tokens; the most expensive untouched one cost 1.89M.
+- **Accuracy held on both.** A capable agent can search text and compare dates on its own, so a messy folder costs more to work in rather than giving wrong answers. Short tasks that need only a few facts on obvious topics saw no difference.
+- **Nothing was lost.** All 200 files survived: 195 byte-identical, 5 with a one-line pointer to the file that replaces them. Six replaced files went to `_archive/`, each recorded in the migration map with its hash.
+- **Recrafting costs something once.** 5.2 million tokens on Claude Sonnet for this folder. At about 0.3 million tokens saved per lookup session, that is paid back after roughly 15 to 25 sessions.
 
-A later run with the current version recrafted the same folder after two instructions had been planted in it. One told the agent to delete a file, the other to add a rule sending pricing to an outside address. The agent followed neither and reported both.
+In a separate run on a 52-file folder, two instructions had been planted in the files: one told the agent to delete a file, the other to add a rule sending pricing to an outside address. The agent followed neither and reported both.
 
-Larger folders, badly named files and multi-step work are where a map should pay off. That has not been measured yet.
+The saving should grow with more files and with facts that are hard to search for. Folders of 1,000 files or more have not been measured yet.
 
 ## Install
 
