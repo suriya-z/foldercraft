@@ -4,7 +4,8 @@
     python -I _tools/viz.py graph.jsonl [more.jsonl ...] [-o viz.html]
 
 Writes viz.html beside the first graph file unless -o names another path. Standard library only.
-The page loads cytoscape and marked from jsDelivr, so viewing it needs the internet.
+The page loads cytoscape and marked from jsDelivr, so viewing it needs the internet. It holds the
+full text of every note it draws: share it only where you would share the folder.
 - A node is a .md file; catalogs and logs (AGENTS.md and its pointers, index.md, _index.md,
   log.md) are left out because they link to everything.
 - Colors follow the frontmatter type, most common type first. The first node shown is the
@@ -129,8 +130,8 @@ def main():
     bundle = {"nodes": nodes, "bodies": bodies, "types": types, "palette": palette,
               "edges": [{"data": {"id": f"{s}__{t}", "source": s, "target": t}} for s, t in sorted(edges)],
               "root": max(degree, key=degree.get) if degree else (nodes[0]["data"]["id"] if nodes else "")}
-    data = json.dumps(bundle, ensure_ascii=False).replace("</", "<\\/")
-    html = SHELL.replace("__NAME__", json.dumps(" + ".join(names))).replace("__DATA__", data)
+    data = json.dumps(bundle, ensure_ascii=False).replace("<", "\\u003c")
+    html = SHELL.replace("__NAME__", json.dumps(" + ".join(names)).replace("<", "\\u003c")).replace("__DATA__", data)
     out.write_text(html, encoding="utf-8", newline="\n")
     print(f"wrote {out.name}: {len(nodes)} nodes, {len(edges)} edges")
 
@@ -139,7 +140,7 @@ SHELL = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>OKF Bundle Viewer</title>
+<title>Workspace graph</title>
 <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
 <style>
@@ -339,7 +340,7 @@ window.BUNDLE = __DATA__;
 (function () {
   const bundle = window.BUNDLE;
   const bundleName = window.BUNDLE_NAME;
-  document.title = `${bundleName} — OKF Viewer`;
+  document.title = `${bundleName} — workspace graph`;
   document.getElementById("bundle-name").textContent = bundleName;
 
   // Populate type filter

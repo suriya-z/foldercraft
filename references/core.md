@@ -1,72 +1,80 @@
-# ICM Core
+# Core reference
 
-The detail behind the invariants, from the ICM paper (arXiv:2603.16021). Read this when writing contracts, arguing a structural call, or checking a workspace against the method.
+What the defaults in SKILL.md rest on. Turn to it when you write a contract, when someone disputes a structural decision, or when you test a workspace against the method.
 
-Contents: Five-layer hierarchy · Contract format · Naming · Library rules · Keeping steps small
+Contents: Five layers of context · How a contract is laid out · Names · Catalog and shelf rules · Small steps
 
-## The five-layer context hierarchy
+## Five layers of context
 
-| Layer | Typical file | Question it answers | Role | Size |
+The question a piece of text answers tells you which layer it belongs to. Text that answers "which rules apply" does not go in a routing file.
+
+| Layer | Usual file | What it tells the reader | Kind | Size |
 |---|---|---|---|---|
-| L0 | `AGENTS.md` | Where am I? | routing | 300–800 tokens |
-| L1 | root `CONTEXT.md` | Where do I go? | routing | 200–500 tokens |
-| L2 | stage `CONTEXT.md` | What do I do? | **the control point** | 200–500 tokens |
-| L3 | `references/`, `_shared/` | What rules apply? | factory (stable) | 500–2k tokens |
-| L4 | `output/`, run artifacts | What am I working with? | product (per-run) | varies |
+| L0 | `AGENTS.md` | what this place is | routing | 300–800 tokens |
+| L1 | root `CONTEXT.md` | which part to go to | routing | 200–500 tokens |
+| L2 | stage `CONTEXT.md` | what to do here | **where control sits** | 200–500 tokens |
+| L3 | `references/`, `_shared/` | which rules apply | factory, stable | 500–2k tokens |
+| L4 | `output/`, run files | what is being worked on | product, per run | varies |
 
-- L0–L2 are the catalog: small, stable, no content payload.
-- L2 is the control surface of the whole system. Its Inputs section is what makes context selection explicit, editable, and auditable instead of left to agent judgment.
-- L3 vs L4 is the factory/product split. L3 is the recipe (voice.md, design-system.md, schema.md); L4 is the ingredients and the dish (research-output.md, draft.md).
-- A large L3 collection gets its own internal `CONTEXT.md` router: the L1 routing pattern applied recursively, inside any folder that grows past easy scanning.
+- L0 to L2 make up the catalog: short, stable, carrying no content.
+- L2 is where the whole system is steered. Its Inputs list makes the choice of what the model sees explicit: written down, editable and open to inspection, instead of left to the agent.
+- L3 against L4 is the factory against the product. L3 says how things are done (`voice.md`, `design-system.md`, `schema.md`); L4 is what is being made (`research-output.md`, `draft.md`).
+- When an L3 collection grows too long to scan, give it its own `CONTEXT.md` that routes inside it: the L1 pattern again, one level down.
 
-## Contract format
+## How a contract is laid out
 
-Every working folder carries a `CONTEXT.md` shaped like this (copy from `assets/templates/stage-CONTEXT.md`):
+Each working folder has a `CONTEXT.md` along these lines (start from `assets/templates/stage-CONTEXT.md`):
 
 ```markdown
-# 02_draft - turn research into a report draft
+# 02_draft - write the report draft
 
-One job: write the report draft from the research output.
+One job: produce a draft of the report from this run's research.
 
 ## Inputs
 - Working (this run): `../01_research/output/research.md`
 - Reference (every run): `../../_shared/voice.md`
 - Reference (every run): `references/structure.md`
 
-Do NOT load: other stages' references, earlier runs, the whole `_shared/` folder.
+Do NOT load: the other stages' references, past runs, everything in `_shared/`.
 
 ## Process
-1. If an input is missing or empty, stop and say which.
-2. Draft to the structure in structure.md, in the tone of voice.md.
-3. Keep it under 1,200 words.
+1. If an input is missing or empty, stop and name it.
+2. Write the draft in the order structure.md sets out, in the tone voice.md describes.
+3. Stay under 1,200 words.
 
 ## Outputs
 - `report_draft.md` -> `output/`
 
 ## Check
-A person reads the draft and confirms the argument order survived from research. Edit in place; the next stage reads whatever is here.
+A person reads the draft and confirms the argument still runs in the order the research set. They correct it where it sits; the next stage reads the file as they leave it.
 ```
 
-Rules: inputs are exact backticked paths, split working vs reference. The process is numbered and short; constraints live in L3 files, not restated here, and a step that is code names its command. Commands run from the workspace root and say `python`; use `python3` or `py` where that is the name. Exactly one check, stated as something a person, a script or a small model does, never a vague "review". A check that isn't a person writes `check.md` beside the output, first line `pass` or `fail: <why>`.
+Rules for contracts:
 
-## Naming
+- Inputs are precise paths in backticks, grouped as working (this run) and reference (every run).
+- The process is a short numbered list. Constraints live in L3 files and are pointed to, not copied in. A step that is code gives the command for it.
+- Run commands from the workspace root and begin them with `python -I`. Isolated mode stops a file planted next to the script from being imported in place of a real module. Write `python3` or `py` where that is the interpreter's name.
+- There is exactly one check, described as an action that someone, a script or a small model carries out. "Review it" is not a check.
+- A script or model check writes `check.md` next to the output, first line `pass` or `fail: <why>`.
 
-- The entry file is `AGENTS.md`. A tool that reads another name gets a one-line pointer, never a second copy (syntax as of October 2026): `CLAUDE.md` holds `@AGENTS.md` for Claude Code; `GEMINI.md` holds `@./AGENTS.md` for Gemini CLI; anything else gets a file that says "Read AGENTS.md first."
-- Stage folders: `NN_kebab-name` (`01_research`). Ordinal-only prefixes (`00-tracker.md`) for ordered files inside a folder.
-- Underscore folders are about the workspace, not of the work, and sort to the top: `_shared/` (the factory), `_templates/`, `_tools/` (scripts), `_meta/` (schema and rules), `_archive/`.
-- Records and nodes: kebab-case slugs for machine-facing files, or Title Case where a person browses daily (an Obsidian vault). Pick one per workspace and write the choice into the schema; drift between schema and files is the most common decay.
-- Typed content files may prefix their type: `data-customer-list.md`.
-- Templates are blank, named for what they produce, and live together: `_templates/pilot-brief.md`.
+## Names
 
-## Library rules
+- The entry file is called `AGENTS.md`. An agent that expects some other name is given a one-line file pointing to it, not a duplicate. The pointer syntax, as of October 2026: `CLAUDE.md` contains `@AGENTS.md` for Claude Code; `GEMINI.md` contains `@./AGENTS.md` for Gemini CLI; any other agent gets a file saying "Read AGENTS.md first."
+- Stage folders are `NN_kebab-name`, such as `01_research`. Ordered files inside a folder take a number-only prefix, such as `00-tracker.md`.
+- Folders whose names start with an underscore are about the workspace rather than part of the work, and they sort first: `_shared/` (the factory), `_templates/`, `_tools/` (the scripts), `_meta/` (the schema and other rules), `_archive/`.
+- Records and nodes use kebab-case slugs when machines mostly read them, or Title Case for files a person looks through daily, as in an Obsidian vault. Settle on one for the whole workspace and record it in the schema: a schema that names files one way while the files drift another is the commonest way these structures decay.
+- A content file may start with its type: `data-customer-list.md`.
+- Templates are blank, named after what they produce, and kept together: `_templates/pilot-brief.md`.
 
-- **The catalog holds no books.** Routing files point at everything and store almost nothing. When a routing file grows, it is absorbing payload: move the payload to a shelf.
-- **One home per fact; a link beats a copy.** Duplication is how structures rot.
-- **Generated indexes are never hand-edited.** An index built from frontmatter by a script (`_tools/index.py`) cannot drift; a hand-curated one always does.
-- **The structure is the documentation.** If something needs explaining, the explanation goes in that folder's `CONTEXT.md`, not in a wiki elsewhere and not in anyone's head. A new collaborator should understand the pipeline by reading the CONTEXT files top to bottom, without running anything.
-- **Method and instance live apart.** The blank, reusable template of a structure is a different artifact from any filled-in deployment of it. When a structure proves out, extract the template before it tangles with the data.
-- **Working sessions end in artifacts.** A workshop, interview, or planning call that produces only slides has failed the structure; it should end with files the structure can shelve.
+## Catalog and shelf rules
 
-## Keeping steps small
+- **Catalogs hold no content.** A routing file points to everything and contains almost nothing. If one keeps growing, content is creeping in: move that content onto a shelf.
+- **Each fact lives in one place, and other places link to it.** Copies are how a structure rots.
+- **Generated indexes are never edited by hand.** An index a script builds from frontmatter (`_tools/index.py`) is correct right after it is rebuilt, and `--check` says when it no longer is. An index kept by hand drifts every time.
+- **The structure explains itself.** Any explanation belongs in the folder's own `CONTEXT.md`, rather than a separate wiki or one person's memory. A newcomer reading the `CONTEXT.md` files in order should come away understanding the pipeline, without running anything.
+- **Keep the blank method apart from any filled-in copy.** The reusable template of a structure and a deployment full of real data are different things. Once a structure has proved itself, pull out the blank version before it gets tangled with the data.
+- **Meetings produce files.** Any workshop, interview or planning meeting should leave behind files the structure can store; if all it leaves is slides, nothing went in.
 
-A step's full context (entry file, contract, references, inputs) should stay under about 8,000 tokens. That keeps every load auditable. A monolithic everything-prompt for the same pipeline typically runs 30k–50k tokens, most of it irrelevant to the current step; ICM never loads those tokens rather than compressing them later. If a step's context balloons, split the stage, tighten the Inputs list, or push detail down into an L3 file the contract points at but doesn't inline.
+## Small steps
+
+A step's whole load (the entry file, its contract, references and inputs) should come to less than about 8,000 tokens, which keeps every load small enough to inspect. A single prompt that tries to cover a whole pipeline usually runs to 30,000–50,000 tokens, most of them irrelevant to the step at hand. A foldercraft workspace avoids loading those tokens at all rather than compressing them afterwards. If a step's load grows, split the stage, trim its Inputs list, or push the detail down into an L3 file that the contract links to rather than copies.

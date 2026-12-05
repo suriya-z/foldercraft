@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
-"""List every relative link and input path that does not resolve. Exit 1 if there are any.
+"""List every relative link and path that does not resolve, and everything the entry file leaves out.
+Exit 1 if there are any, 2 if ROOT is not a folder.
 
 Copy to _tools/ in a workspace and run from anywhere:
     python -I _tools/links.py [ROOT] [--skip FOLDER ...] [--graph FILE]
 ROOT defaults to the folder that holds _tools/. Standard library only.
 
-Checks every .md file outside dot-folders, node_modules/, _archive/, _templates/, raw/ and any
-folder named with --skip:
+Checks every .md file outside dot-folders, node_modules/, _archive/, _templates/, raw/, runs/
+(finished runs keep the links they had where they were made) and any folder named with --skip:
   - markdown links [text](path), .md paths in consumes: / produces: frontmatter, and import
     lines such as @AGENTS.md (the one-line pointers CLAUDE.md and GEMINI.md hold).
     Web links, #anchors, {placeholders} and [[wikilinks]] are not checked.
   - backticked paths in list items under an Inputs heading, relative to the file or to ROOT.
     A reference (every-run) input must exist; any other input passes if its folder exists,
     since this run's output may not be made yet.
+  - backticked `_tools/` script paths anywhere, relative to ROOT, when ROOT has a _tools/
+    folder: a command that names a script that is gone.
 Fenced code blocks are skipped.
+
+With an AGENTS.md at ROOT it also checks the map against the folder: a table row whose first
+cell is a backticked path that does not exist (output/, input/ and runs/ aside), a top-level
+file or folder the entry file does not name (graph .jsonl files, viz.html and skipped folders aside), and a
+record folder with no CONTEXT.md on a shelf that has an _index.md (index.py cannot list it).
 
 --graph FILE also writes the graph it walked, one JSON object per line: first the root (relative
 to FILE), then each file (path, type, title, description, tags) and each link between .md files.
@@ -31,10 +39,13 @@ try:
 except Exception:
     pass
 
-SKIP = {"node_modules", "_archive", "_templates", "raw"}
+SKIP = {"node_modules", "_archive", "_templates", "raw", "runs"}
 LINK = re.compile(r"\[[^\]]*\]\((<[^>]+>|[^)\s]+)\)")
 TICK = re.compile(r"`([^`\s]+)`")
-HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+SPAN = re.compile(r"`([^`]+)`")
+HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
+PRODUCT = {"output", "input", "runs"}  # this run's files may not exist yet
+POINTERS = {"agents.md", "claude.md", "gemini.md"}
 LINK_KEYS = re.compile(r"^(?:consumes|produces):\s*(.+)$", re.M)
 IMPORT = re.compile(r"^@(\S+\.md)\s*$")
 
@@ -91,10 +102,16 @@ def main():
         graph_out = Path(args[i + 1]).resolve()
         del args[i:i + 2]
     root = Path(args[0]).resolve() if args else Path(__file__).resolve().parent.parent
+    if not root.is_dir():
+        print(f"{root.as_posix()} is not a folder", file=sys.stderr)
+        sys.exit(2)
 
-    files = sorted(f for f in root.rglob("*.md")
-                   if not any(p.startswith(".") or p in skip for p in f.relative_to(root).parts[:-1]))
-    broken, nodes, edges, checked = [], [], [], 0
+    def kept(f):
+        return not any(p.startswith(".") or p in skip for p in f.relative_to(root).parts[:-1])
+
+    files = sorted(f for f in root.rglob("*.md") if kept(f))
+    broken, loose, nodes, edges, checked = [], [], [], [], 0
+    tools = (root / "_tools").is_dir()
 
     def link(f, rel, target):
         nonlocal checked
@@ -121,8 +138,9 @@ def main():
         for line in lines_outside_fences(body):
             h = HEADING.match(line)
             if h:
-                in_inputs = h.group(2).strip().lower() == "inputs"
-                title = title or (h.group(2) if h.group(1) == "#" else "")
+                text = h.group(2).rstrip().rstrip("#").rstrip()
+                in_inputs = text.lower() == "inputs"
+                title = title or (text if h.group(1) == "#" else "")
                 continue
             imp = IMPORT.match(line.strip())
             if imp and not re.match(r"^(~|/|[A-Za-z]:)", imp.group(1)):  # home or absolute paths aren't the tree's
@@ -139,6 +157,11 @@ def main():
                     hits = [(f.parent / p).resolve(), (root / p).resolve()]
                     if not any(h.exists() or (not strict and h.parent.is_dir()) for h in hits):
                         broken.append(f"{rel}: input `{p}`")
+            for span in SPAN.findall(line) if tools else ():
+                for p in re.findall(r"(?<![\w./-])_tools/[\w.-]+", span):  # a command that names its script
+                    checked += 1
+                    if not (root / p).exists():
+                        broken.append(f"{rel}: `{p}`")
         nodes.append({"node": rel, "type": field(front, "type"), "title": title or f.stem,
                       "description": field(front, "description"), "tags": field(front, "tags")})
 
@@ -154,10 +177,32 @@ def main():
             for a, b in dict.fromkeys(edges):
                 out.write(json.dumps({"edge": [a, b]}, ensure_ascii=False) + "\n")
 
-    for b in broken:
+    entry = root / "AGENTS.md"
+    if entry.is_file():
+        named = entry.read_text(encoding="utf-8-sig", errors="replace")
+        for cell in re.findall(r"^\|\s*`([^`\s]+)`\s*\|", named, re.M):  # a routing row that leads nowhere
+            miss = f"AGENTS.md: `{cell}`"
+            if (looks_like_path(cell) and not PRODUCT & set(cell.strip("/").split("/"))
+                    and not (root / cell).exists() and miss not in broken):
+                broken.append(miss)
+        for p in sorted(root.iterdir(), key=lambda p: p.name):
+            if (p.name.startswith(".") or p.name.lower() in POINTERS or p.name in skip
+                    or p.suffix == ".jsonl" or p.name == "viz.html"):
+                continue  # pointers, and the graph files these scripts write
+            if not re.search(rf"(?<![\w-])(?<!\w/){re.escape(p.name)}(?![\w-])", named):  # `x/NAME` is another file
+                loose.append(f"AGENTS.md: does not name `{p.name}{'/' if p.is_dir() else ''}`")
+    for idx in sorted(i for i in root.rglob("_index.md") if kept(i)):
+        subs = sorted(d for d in idx.parent.iterdir() if d.is_dir() and d.name[0] not in "._" and d.name not in skip)
+        if any((d / "CONTEXT.md").is_file() for d in subs):
+            for d in subs:
+                if not (d / "CONTEXT.md").is_file():
+                    loose.append(f"{d.relative_to(root).as_posix()}/: no CONTEXT.md, so "
+                                 f"{idx.relative_to(root).as_posix()} cannot list it")
+
+    for b in broken + loose:
         print(b)
-    print(f"{len(files)} files, {checked} links and inputs checked, {len(broken)} broken")
-    sys.exit(1 if broken else 0)
+    print(f"{len(files)} files, {checked} links and paths checked, {len(loose)} not on the map, {len(broken)} broken")
+    sys.exit(1 if broken or loose else 0)
 
 
 if __name__ == "__main__":

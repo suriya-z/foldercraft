@@ -1,0 +1,14 @@
+{
+  "name": "foldercraft",
+  "description": "Give a folder a map an AI agent can follow: /foldercraft:craft designs a new workspace, /foldercraft:recraft reorganises one you already have.",
+  "version": "1.0.0",
+  "author": {
+    "name": "suriya-z"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/suriya-z/foldercraft",
+  "skills": [
+    "./skills/",
+    "."
+  ]
+}

@@ -8,15 +8,15 @@ entity: {path to the owning file}
 
 # {Name}
 
-{One sentence. If the product word and the file/type name differ, say both.}
+{One sentence. If the product calls it one thing and the file or type another, give both.}
 
 ## Why this shape
 
-{The load-bearing why, not a field tour.}
+{The reason it has to be like this, not a tour of its fields.}
 
 ## Shape
 
-- {keys, constraints, or owning files}
+- {keys, constraints or owning files}
 
 Citations: `{path}:{line}`
 
@@ -36,7 +36,7 @@ Citations: `{path}:{line}`
 
 | Surface | Role |
 |---|---|
-| {who} | {reads / writes / none} |
+| {who or what} | {reads / writes / none} |
 
 ## See
 

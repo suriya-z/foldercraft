@@ -1,5 +1,5 @@
 ---
-type: process   # System map verb card. The Context map process node is context-map-node.md.
+type: process   # a System map verb card (a Context map's scored process node is context-map-node.md)
 status: stub
 consumes: []
 produces: []
@@ -7,7 +7,7 @@ produces: []
 
 # {process-name}
 
-{One sentence: the movement, not the nouns.}
+{One sentence about the movement itself, not the nouns it touches.}
 
 ## Input → Movement → Output
 
@@ -15,7 +15,7 @@ produces: []
 
 ## Why this shape
 
-{What would break if the obvious shortcut existed.}
+{What would go wrong if the obvious shortcut were taken.}
 
 ## Steps
 
@@ -30,7 +30,7 @@ produces: []
 
 | Surface | Role |
 |---|---|
-| {who} | {role} |
+| {who or what} | {its role} |
 
 ## See
 

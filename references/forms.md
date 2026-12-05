@@ -1,120 +1,124 @@
-# The forms
+# The five forms
 
-Each form is a recipe over the three primitives in SKILL.md: sequence, shelf, catalog. What changes is the repeating unit and what the structure optimizes for. The table that picks one lives in SKILL.md (Build mode, step 2).
+Every form is a way of combining the three building blocks in SKILL.md: sequence, shelf and catalog. Forms differ in what repeats and in what the structure is built to make easy. The table for choosing one is in SKILL.md, Craft mode step 2.
 
 Contents: 1 Pipeline · 2 Record library · 3 Knowledge bundle · 4 Context map · 5 System map
 
-## 1. Pipeline — the production line
+## 1. Pipeline: the same steps, run again
 
-The paper's canonical shape. The same sequence runs weekly or daily with different input, every stage ends at a check, and a deliverable leaves at the end.
+The shape the method was first described with. A fixed sequence runs daily or weekly on new input, each stage ends in a check, and a deliverable comes out at the end.
 
 ```
 workspace/
-├─ AGENTS.md               identity + routing table
-├─ CONTEXT.md              the pipeline in one screen
+├─ AGENTS.md               what this is, and the routing table
+├─ CONTEXT.md              the whole pipeline on one screen
 ├─ stages/
 │  ├─ 01_research/   {CONTEXT.md, references/, output/}
 │  ├─ 02_draft/      {CONTEXT.md, references/, output/}
 │  └─ 03_publish/    {CONTEXT.md, references/, output/}
-├─ runs/                   finished runs, one folder each
-├─ _shared/                factory: voice.md, design-system.md
-├─ _tools/                 scripts the stages call
-└─ setup/questionnaire.md  configures the factory once
+├─ runs/                   past runs, one folder per run
+├─ _shared/                the factory: voice.md, design-system.md
+├─ _tools/                 scripts the stages run
+└─ setup/questionnaire.md  sets the factory up once
 ```
 
-**Defining moves:**
-- Handoff = one stage's `output/` is the next stage's input. A person (or the stage's named check) reads the file in between; the next stage reads whatever is there.
-- Each contract carries a "load this / do NOT load that" inputs list.
-- `status` is answered by scanning `stages/*/output/` for files and any `check.md` verdicts.
-- One run in flight: a stage's `output/` holds only the current run. When the last check passes, move that run's outputs to `runs/<run-id>/` (a date or the unit's own id: `runs/2026-11-30/`, `runs/issue-41/`), so an old run is never read as this run's input. If runs must overlap, every output file name carries the run id instead.
-- Stage boundaries sit where the person naturally pauses to check. Surfacing the judgment call (an outline, a structural plan) as an editable file *before* the expensive downstream work is the whole trick: correction is cheapest at the earliest check.
-- Several pipelines that share one brand or voice (an Umbrella) each keep their own entry file and share no state except the factory at the root. The root entry file routes by task ("a weekly newsletter: 03; a client proposal: 05") and holds nothing else.
+**What makes it a pipeline:**
 
-**Expect a U-curve of human editing:** heavy at the first stage (direction-setting), light in the middle (constrained by both anchors), heavy at the last (aligning output with earlier decisions). Design the first and last outputs to be especially easy to edit.
+- A stage hands over through its `output/` folder, which is the next stage's input. Between the two, the file is read by a person or by whatever check the stage names; the next stage takes whatever it then finds.
+- Each contract's Inputs list says what to load and what not to load.
+- Status comes from looking in `stages/*/output/`: which files exist, and what any `check.md` says. A run whose outputs sit in `runs/<run-id>/` is finished.
+- One run at a time: a stage's `output/` holds only the current run. Once the last check passes, move each stage's `output/` to `runs/<run-id>/<stage>/`, where the run id is a date or the unit's own id (`runs/2026-11-30/`, `runs/issue-41/`). One folder per stage means one stage's `check.md` never overwrites another's, and an old run is never mistaken for the input of the current one. If runs have to overlap, put the run id in every output file name instead.
+- Put stage boundaries where the person naturally stops to look. The key move is to turn the judgement call (an outline, a plan) into a file someone can edit, ahead of the costly work that builds on it: a correction costs least at the first check.
+- An Umbrella is several pipelines sharing one brand or voice. Each keeps its own entry file, and they share only the factory, kept at the root. The top-level entry file sends each task to its pipeline ("a weekly newsletter: 03; a client proposal: 05") and holds nothing else.
 
-**Watch for:** stages that do two jobs (split them); contracts that restate reference material (point instead); pipelines built before the process has actually repeated (don't); shared reference copied into each pipeline of an Umbrella (link up instead).
+**Where people edit:** heavily at the first stage, where direction is set; lightly in the middle, where the first and last stages hem the work in; heavily again at the end, where the output is brought back into line with earlier decisions. Make the first and last outputs especially easy to edit.
 
-## 2. Record library — the unit is a record
+**How it goes wrong:** a stage doing two jobs (split it); a contract that repeats its reference material (point to it); a pipeline built before the work has actually repeated (wait); an Umbrella where each pipeline keeps its own copy of the shared reference (link to the one at the root).
 
-Nothing "runs" to completion; records (people, clients, sessions, deals) get created, accumulate, and are looked up. The structure optimizes retrieval and uniform shape.
+## 2. Record library: one folder per thing you keep track of
+
+There is no finishing line. Records (people, clients, sessions, deals) are created, grow and get looked up, so the structure is built for finding them and for keeping them the same shape.
 
 ```
 workspace/
-├─ AGENTS.md               identity + routing
-├─ CONTEXT.md              the record shape and its lifecycle
-├─ _shared/                factory: the method, rules, shared knowledge
+├─ AGENTS.md               what this is, and the routing
+├─ CONTEXT.md              what a record looks like and how its status moves
+├─ _shared/                the factory: the method, rules, shared knowledge
 ├─ _templates/
-│  └─ record-template/     the stamp: every record starts as a copy of this
+│  └─ record-template/     every record begins as a copy of this
 ├─ _tools/index.py
 └─ records/
    ├─ _index.md            generated: one line per record, with its status
-   ├─ acme-corp/           each record the same internal shape
+   ├─ acme-corp/           every record has the same inside shape
    └─ jane-doe/
 ```
 
-**Defining moves:**
-- **A new record is a copy, not a blank page.** The template *is* the schema.
-- Each record states its own status in one line (`status:` in the frontmatter of the record's `CONTEXT.md`), and the statuses form a small lifecycle (`briefed → active → archived`). `records/_index.md` is generated from them: `python -I _tools/index.py records`.
-- Naming convention doubles as an id scheme (`ht10-second-brain`: type + counter + slug).
-- Records can recurse: each record may internally be a mini knowledge bundle or pipeline (a person-record holding its own layered brain; a session-record holding its own six-stage line). Uniformity across records is what makes the library queryable.
+**What makes it a library:**
 
-**Watch for:** records drifting from the template shape (re-stamp them); status kept anywhere but the record itself; half-created records with only one file (finish the stamp or archive it).
+- **New records are copies.** The template defines the shape.
+- Each record states where it stands in a single line, `status:` in its `CONTEXT.md` frontmatter, and the possible values form a short lifecycle (`briefed → active → archived`). `records/_index.md` is built from them with `python -I _tools/index.py records`.
+- File names double as ids, for example `ht10-second-brain`: a type, a counter and a slug.
+- A record can hold a form of its own: a person's record may be a small layered knowledge bundle, a session's record a short pipeline. The library stays searchable because every record has the same shape.
 
-## 3. Knowledge bundle — the product is the knowledge
+**How it goes wrong:** records drifting away from the template (bring them back to the template's shape without losing what they hold); status kept anywhere other than in the record; records left half-made with a single file (finish them or archive them).
 
-The deliverable is a navigable body of knowledge: a brain, a domain wiki, a model of a person or subject, or the ideas an artifact will be built from. Often filled by a pipeline from sources (factory and product as two separate top-level trees).
+## 3. Knowledge bundle: the knowledge is the product
+
+What gets delivered is a body of knowledge someone can navigate: a second brain, a wiki for a domain, a model of someone or of a topic, or the raw ideas a later piece of work will draw on. A pipeline often fills it from sources, which puts the factory and the product in two separate top-level trees.
 
 ```
 workspace/
 ├─ AGENTS.md
-├─ corpus/                 raw sources; a source with no note in the bundle is unprocessed
-├─ extraction/             the factory: an ICM Pipeline whose output is the bundle
+├─ corpus/                 sources as received; one with no note in the bundle is unprocessed
+├─ extraction/             the factory: a Pipeline whose output is the bundle
 └─ bundle/                 the product:
-   ├─ index.md             what's in here, layer by layer
-   ├─ voice/  (layer A)    always-load essentials
-   ├─ dispositions/ (B)    load-by-task
-   └─ evidence/ (C)        loaded last, access-tiered
+   ├─ index.md             what the bundle holds, layer by layer
+   ├─ voice/  (layer A)    always loaded
+   ├─ dispositions/ (B)    loaded for the task at hand
+   └─ evidence/ (C)        loaded last, by access tier
 ```
 
-**Defining moves:**
-- Every note carries typed YAML frontmatter (`type:`, `layer:`, `access_tier:`, `strength:`): labels make it queryable, links make it a graph.
-- Notes cross-link by relative path; navigation is link-following, not folder-crawling. A note that is planned but not written yet is a stub (frontmatter only, `status: stub`), so links to it resolve from the start.
-- Layered loading is the reading protocol: always-load layer first, task-relevant notes second, evidence only when needed. Never slurp the bundle.
-- `access_tier` gates what may leave the machine: patterns abstracted from private sources are fine; raw quotes are not.
-- Regenerating the bundle is a factory run; every change appends to a log.
+**What makes it a bundle:**
 
-**Watch for:** the bundle read as a search index instead of a model (it answers "how does this think," not "find me the file"); frontmatter fields nobody queries (cut them); extraction runs that edit the product by hand (fix the factory).
+- Each note has typed YAML frontmatter (`type:`, `layer:`, `access_tier:`, `strength:`). The fields make the notes queryable; the links make them a graph.
+- Notes link to each other by relative path, and readers move by following links rather than walking folders. Notes that are planned and still unwritten exist as stubs (frontmatter only, `status: stub`), so anything linking to them resolves from the first day.
+- Reading goes by layer: the always-load layer first, notes for the task next, evidence only when it is needed. Never load the whole bundle.
+- `access_tier` controls what is allowed off the machine: general patterns learned from private material can go; verbatim quotes from it cannot.
+- Rebuilding the bundle is a run of the factory, and every change is appended to a log.
 
-## 4. Context map — the organization as a graph
+**How it goes wrong:** treating the bundle like a search engine when it is meant as a model (its job is to show how someone or something reasons, not to locate files); frontmatter fields nobody ever queries (drop them); extraction runs whose product someone then edits by hand (fix the factory instead).
 
-The subject is a company or team: who does what, what data moves where, what's ripe for automation. Nodes + labels + links rather than stages.
+## 4. Context map: a company drawn as a graph
+
+Here you are describing a company or a team: who does what, which data goes where, what is ready to automate. It is built from nodes, labels and links rather than stages.
 
 ```
 workspace/
-├─ AGENTS.md               entry
-├─ CONTEXT.md              how to walk the map
+├─ AGENTS.md               the entry file
+├─ CONTEXT.md              how to move around the map
 ├─ _meta/                  the rules: schema.md, maturity-levels.md, ritual docs
 ├─ teams/
 │  └─ marketing/
-│     ├─ Marketing.md      node card: In / Movement / Out / Edges
+│     ├─ Marketing.md      the team's card: In / Movement / Out / Edges
 │     ├─ governance.md
 │     ├─ jobs/             outcome nodes
-│     ├─ processes/        workflow nodes (the workhorses)
+│     ├─ processes/        workflow nodes, where most of the detail is
 │     └─ data/             data-<thing>.md asset nodes
-├─ patterns/               cross-team patterns, written bottom-up only
+├─ patterns/               patterns across teams, written only from what teams show
 └─ dashboards/             00-tracker.md … live queries over frontmatter (Obsidian Dataview, if the map is a vault)
 ```
 
-**Defining moves:**
-- A closed set of node types (team, job, process, data-asset, governance, pattern) defined once in `_meta/schema.md` (from `context-map-schema.md`); every node declares its `type:` in frontmatter.
-- Process nodes (`context-map-node.md`) carry the scoring frontmatter: owner, ai-level (L0 manual → L3 integrated), frequency, value 1–5, pain 1–5, `consumes:`/`produces:` as paths to data assets. The links draw the org graph on their own (`_tools/links.py --graph`, then `viz.py`); high value + high pain = pilot candidate.
-- Each folder's `_index.md` is generated by `_tools/index.py`: agents jump there, never crawl.
-- **The workshop is the data event.** Map live with the team; every session ends in clean node files, not slides.
-- The librarian ritual per team: inventory → single source of truth → give it shape → catalogue → shelve by sensitivity → connect the agent. The person stays the approval check; the agent drafts and proposes.
-- Patterns require three independent occurrences: one team complaining is a gripe, three teams landing on the same workflow and the same pain is structure.
+**What makes it a map:**
 
-**Watch for:** schema mandating names the files stopped using (reconcile immediately); instance data tangled into the reusable method (extract the blank starter kit early); node types multiplying past what anyone queries.
+- The node types form a closed set (team, job, process, data-asset, governance, pattern), listed once in `_meta/schema.md` (start from `context-map-schema.md`). Every node states its `type:` in frontmatter.
+- Process nodes (`context-map-node.md`) hold the scores: owner, ai-level (L0 manual up to L3 integrated), frequency, value 1–5, pain 1–5, and `consumes:` / `produces:` as paths to data assets. Those links are the organisation's graph with no further work (`python -I _tools/links.py --graph graph.jsonl`, then `python -I _tools/viz.py graph.jsonl`). High value together with high pain marks a pilot candidate.
+- `_tools/index.py` builds each folder's `_index.md`, so agents go straight there instead of browsing.
+- **The workshop produces the data.** Build the map live with the team, and end every session with clean node files, not slides.
+- For every team, work through the same order: list what exists, agree on one authoritative copy of each thing, give it a structure, catalogue it, file it according to how sensitive it is, and only then hook up the agent. The agent drafts and proposes; the person remains the check that approves.
+- A pattern needs three independent sightings. One team complaining is a grievance; three teams arriving at the same workflow with the same pain is structure.
 
-## 5. System map — a body of work as an edit graph
+**How it goes wrong:** a schema that requires names the files no longer use (reconcile at once); real data mixed into the reusable method (separate out an empty starter kit early); more and more node types that nobody ever searches by.
 
-The subject is a tree someone will change: a repository, a markdown vault, or both. Nouns become object cards, verbs become process cards, and `effects/` is an index into them, so a later agent can answer "what is this" and "what else moves" without slurping the tree. Its audit pipeline, card sections and walk test: [system-map.md](system-map.md).
+## 5. System map: a tree that will be edited
+
+Here the subject is something people will edit: source code, a markdown vault or both together. Every thing in it gets an object card, every action a process card, and `effects/` indexes them, so a future agent can tell what something is and what changes along with it without reading the whole tree. The audit pipeline, the card sections and this form's walk test are in [system-map.md](system-map.md).

@@ -1,12 +1,12 @@
 ---
-type: process   # Context map process node (scored). The System map verb card is process.md.
+type: process   # a scored process node in a Context map (a System map's verb card is process.md)
 team: {team-slug}
 owner: {name}
 ai-level: L0   # L0 manual · L1 copy-paste · L2 structured · L3 integrated
 frequency: {daily|weekly|monthly|ad-hoc}
-value: 3       # 1–5, to the business
-pain: 3        # 1–5, to the people doing it
-consumes: ["../data/data-{input-asset}.md"]    # [[wikilinks]] only if the schema declares an Obsidian vault
+value: 3       # 1–5: worth to the business
+pain: 3        # 1–5: burden on the people doing it
+consumes: ["../data/data-{input-asset}.md"]    # write [[wikilinks]] only if the schema declares an Obsidian vault
 produces: ["../data/data-{output-asset}.md"]
 governance: internal   # internal · sensitive · external
 ---
@@ -14,16 +14,16 @@ governance: internal   # internal · sensitive · external
 # {Process name}
 
 ## Input → Movement → Output
-{What comes in, what the team does to it, what goes out. Three sentences.}
+{What arrives, what the team does with it, what leaves. Three sentences.}
 
-## Now
-{How it actually runs today, at the ai-level declared above.}
+## Today
+{How it really runs now, at the ai-level set above.}
 
-## What is working / not working
-{Honest, from the people who run it.}
+## What works and what does not
+{In the words of the people who run it.}
 
 ## If we structure this
-{What the AI-assisted version looks like — left as a stub until it's real.}
+{What the AI-assisted version would be. Leave it as a stub until it is real.}
 
-## What the human keeps checking
-{The judgment that stays with a person no matter how automated this gets.}
+## What a person keeps checking
+{The judgement that stays with a person, however automated this becomes.}

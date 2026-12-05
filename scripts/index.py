@@ -2,12 +2,17 @@
 """Write _index.md in each folder named: one line per note, built from the note itself.
 
     python -I _tools/index.py FOLDER [FOLDER ...]
+    python -I _tools/index.py --check [FOLDER ...]
 
 FOLDER is relative to the current folder or to the workspace root (the folder that holds _tools/);
 a folder that does not exist is skipped. A note is a .md file in the folder, or a subfolder with a
 CONTEXT.md (a record). Each line is  - [title](file) - description (status) . The title falls back
 to the first heading, then the file name; description and status appear when the frontmatter has
 them. Rerun after adding or changing notes; never edit _index.md by hand. Standard library only.
+
+--check writes nothing: it names each _index.md that a rerun would change and exits 1 if there is
+one. With no FOLDER it checks every _index.md under the workspace root. An _index.md this script
+did not write is left alone and reported, never overwritten.
 """
 import json
 import re
@@ -47,11 +52,18 @@ def field(front, name):
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
+    args = [a for a in sys.argv[1:] if a != "--check"]
+    check = len(args) < len(sys.argv) - 1
     root = Path(__file__).resolve().parent.parent
-    for arg in sys.argv[1:]:
-        folder = Path(arg) if Path(arg).is_dir() else root / arg
+    found = check and not args  # no folder named: check every generated index
+    if found:
+        args = sorted(p.parent.relative_to(root).as_posix() for p in root.rglob("_index.md")
+                      if not any(s.startswith(".") or s == "_archive" for s in p.relative_to(root).parts))
+    elif not args:
+        sys.exit(__doc__)
+    bad = 0
+    for arg in args:
+        folder = root / arg if found or not Path(arg).is_dir() else Path(arg)
         if not folder.is_dir():
             print(f"skipped {arg}: no such folder")
             continue
@@ -67,9 +79,21 @@ def main():
                 line += f" - {field(front, 'description')}"
             if field(front, "status"):
                 line += f" ({field(front, 'status')})"
-            lines.append(line)
-        (folder / "_index.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-        print(f"wrote {folder.as_posix()}/_index.md: {len(lines) - 3} notes")
+            lines.append(" ".join(line.split()))  # one note, one line, whatever its frontmatter holds
+        target, text = folder / "_index.md", "\n".join(lines) + "\n"
+        label = arg if found else folder.as_posix()
+        old = target.read_text(encoding="utf-8", errors="replace") if target.is_file() else None
+        if old is not None and not old.startswith(lines[0]):
+            print(f"left {label}/_index.md alone: this script did not write it")
+            bad += 1
+        elif check:
+            if old != text:
+                print(f"stale: {label}/_index.md")
+                bad += 1
+        else:
+            target.write_text(text, encoding="utf-8", newline="\n")
+            print(f"wrote {label}/_index.md: {len(lines) - 3} notes")
+    sys.exit(1 if bad else 0)
 
 
 if __name__ == "__main__":

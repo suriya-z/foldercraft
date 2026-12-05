@@ -1,122 +1,122 @@
-# System map — audit a body of work so later agents can edit it
+# System map: audit a tree so later agents can change it safely
 
-Read this when the repeating unit is **a folder someone will change**: a repo, a markdown vault, or a mix. The deliverable is not a run and not a company chart. It is a walkable graph: what the nouns are, how they move, and what else moves if you touch one.
+Use this form when what you are dealing with is **a folder that is going to be edited**: source code, a markdown vault or both together. What you produce is neither a run nor an org chart but a graph a newcomer can walk: the things the tree contains, the ways they flow, and which others move when one is changed.
 
-Do not restate the invariants or the other forms. Those live in `SKILL.md` and `forms.md`.
+The defaults and the other forms are not repeated here; see `SKILL.md` and `forms.md`.
 
 ## When to use it
 
-The user wants to work on a tree they do not hold in their head: "map this repo," "audit this folder," "what would a change hit," "make this editable for the next agent." The tree may be code, markdown, or both.
+Someone has to change a tree too large to hold in mind: "map this repo", "audit this folder", "what would a change hit", "make this safe for the next agent to edit". The tree can be code, markdown or both.
 
-Do **not** use this form when they want a repeating production line (Pipeline), a company or team graph (Context map), or a model of how someone thinks (Knowledge bundle).
+Pick another form when they want a production line that repeats (Pipeline), a picture of a company or team (Context map) or a model of someone's thinking (Knowledge bundle).
 
-If the tree is small enough that one `CONTEXT.md` plus an index answers "what is X" and "what else moves," stop there. Do not scaffold `objects/` / `processes/` / `effects/` for a dozen files.
+If the tree is small enough that a single `CONTEXT.md` with an index already says what each thing is and what moves with it, stop there. A dozen files do not need `objects/`, `processes/` and `effects/`.
 
-## What the map is
+## What you are building
 
-A **record library of nouns** plus a short shelf of **verbs**, plus a **change-impact index**. The subject tree stays the source of truth. The map cites it. The map never becomes a second spec.
+A record library of the things in the tree, a short shelf of its actions and an index of what each change affects. The tree itself stays authoritative: the map points into it and never becomes a rival specification.
 
 | Universe | Meaning |
 |---|---|
-| **live** | In force. Implement and cite against these. |
-| **leftover** | Still present, no longer the main path. Touch only if that path is in scope. |
-| **ghost** | Named or filed, not wired (stubs, dead types, docs of functions that do not exist). Do not implement against these. |
+| **live** | Current. Build against these and cite them. |
+| **leftover** | Still there, but no longer on the main path. Touch them only when that path is part of the job. |
+| **ghost** | Named or filed but never wired up: stubs, unused types, documentation for functions that do not exist. Never build against these. |
 
-Product language and file/type names often disagree. State both once in the catalog ("Chat = `Incubator`").
+Product names and file or type names often differ. List both, once, in the catalog ("Chat = `Incubator`").
 
-## Where it lives
+## Where it goes
 
-Propose before writing. Prefer a `map/` shelf next to existing orientation (`developer-docs/`, `docs/`, vault root) so the subject's entry file (`AGENTS.md`, `CLAUDE.md` or whatever it already uses) can add one routing row. Do not drop a map inside `src/` or scatter cards through the tree you are mapping. The map's entry file is `map/AGENTS.md`.
+Propose a location before writing anything. Best is a `map/` folder beside whatever orientation the tree already has (`developer-docs/`, `docs/`, the vault root), so the tree's own entry file (`AGENTS.md`, `CLAUDE.md` or whichever file it has) needs only one extra routing row. Never put the map inside `src/`, and never spread cards through the tree being mapped. The map's own entry file is `map/AGENTS.md`.
 
-## Target tree (smallest that carries the work)
+## Target tree, kept to what the work needs
 
 ```
 map/
 ├─ AGENTS.md              L0 catalog
-├─ CONTEXT.md             how to walk; the universes; name collisions
-├─ _meta/schema.md        closed node types
+├─ CONTEXT.md             how to walk the map, the universes, clashing names
+├─ _meta/schema.md        the closed set of node types
 ├─ _templates/            object.md, process.md
 ├─ _tools/                index.py, links.py
 ├─ objects/
 │  ├─ CONTEXT.md
-│  └─ <cluster>/          cards, plus a generated _index.md (one line per card, with its status)
-├─ processes/             only after nouns exist; only real movements
-└─ effects/CONTEXT.md     which cards to open before a change
+│  └─ <cluster>/          cards, and a generated _index.md (one line per card, with its status)
+├─ processes/             only once the nouns exist, and only movements that really happen
+└─ effects/CONTEXT.md     which cards to open before changing something
 ```
 
-Do not create `processes/` or `effects/` empty. Three verified noun clusters beat seven imagined shelves.
+Do not create `processes/` or `effects/` while they would be empty. Three noun clusters that have been checked are worth more than seven planned shelves.
 
-## Audit pipeline (checked slices)
+## Audit pipeline, one checked slice at a time
 
-This pipeline replaces Build mode steps 1 and 3 to 5; it never moves the subject's files. Stop after each slice. A person or a cold walk reads the output before the next slice starts.
+This pipeline takes the place of Craft mode steps 1 and 3 to 5, and it never moves any of the tree's files. Pause at the end of every slice: a person, or a fresh agent walking it, looks at the result before work on the next slice starts.
 
-### 0 — Inventory, do not write cards
+### 0. Inventory; no cards yet
 
-List the tree. Classify each area: catalog / contract / factory / product / dead (Restructure mode). Infer nouns (types, durable files, note kinds) and verbs (movements that repeat). Mark universe. Present the proposed tree and cluster list. Get approval.
+List the tree and give each area one of the five Recraft roles: catalog, contract, factory, product, dead. Work out the nouns (types, long-lived files, kinds of note) and the verbs (movements that recur), and mark each one's universe. Show the owner the proposed map tree and the list of clusters, and get approval.
 
-### 1 — Catalog
+### 1. Catalog
 
-Write `AGENTS.md`, `CONTEXT.md`, the schema, templates, and a stub card (frontmatter only, `status: stub`) for every noun you will not fill yet. Run `python -I _tools/index.py objects/<cluster>` for each cluster. Wire one routing row from the subject's existing entry file. Walk: "where do I go to understand X?" lands in two hops.
+Write `AGENTS.md`, `CONTEXT.md`, the schema, the templates and an empty card (frontmatter only, `status: stub`) for each thing you will fill in later. Run `python -I _tools/index.py objects/<cluster>` for each cluster. Add one routing row to the tree's existing entry file. Walk it: asking where to learn about X should get an answer within two hops.
 
-### 2 — Nouns (objects)
+### 2. Things (objects)
 
-One card per type, copied from `_templates/object.md`. Cluster by how an editor asks, not by folder layout.
+Each type gets a card, copied from `_templates/object.md`. Group cards the way someone editing would look for them, not the way the folders happen to be laid out.
 
 **Source of truth**
 
-- Code: the type / table / module. Cite `path:line`. If a comment and the code disagree, the code wins and the card says so.
-- Markdown / mixed: the file that owns the fact. Cite path. If two notes disagree, pick one home and link.
+- In code: the type, table or module. Cite it as `path:line`. Where a comment contradicts the code, trust the code and note the contradiction on the card.
+- In markdown or a mix: whichever file holds the fact; cite its path. Where two notes conflict, pick one as the home and link the other to it.
 
-`status: verified` only with a date, a branch or commit (or vault revision), and citations. `stale` is allowed. A confident wrong date is not. Regenerate the cluster's `_index.md` after a batch.
+A card may say `status: verified` only if it carries a date, a branch or commit (or a vault revision) and citations. `stale` is an acceptable status; a confident date that is wrong is not. Rebuild the cluster's `_index.md` after each batch.
 
-Fill **If you change this** as **Hits** / **Does not hit**. First-order only. "Does not hit" names the obvious next noun that is the *wrong* one.
+Under **If you change this**, list direct effects only, split into **Hits** and **Does not hit**; the second names the neighbouring thing people would wrongly expect to be affected.
 
-Re-verify load-bearing claims against source before calling the slice done. Do not paste an audit report into a card.
+Before calling the slice finished, check the claims everything else depends on against the source once more. Keep audit reports out of the cards.
 
-### 3 — Verbs (processes)
+### 3. Actions (processes)
 
-Only movements that actually run or are actually followed. Typical code set: auth, publish/push, hydrate/load, run/turn, promote/export. Typical vault set: ingest, revise, publish.
+Only flows that actually happen or that people actually follow. For code these are typically sign-in, publish or push, load, run, and export or promote; for a vault, ingest, revise and publish.
 
-Each process card: Input → Movement → Output; numbered steps with citations; `consumes` / `produces` as links to object cards; Hits / Does not hit.
+Each process card shows Input → Movement → Output, cites a source for every numbered step, links `consumes` and `produces` to object cards, and lists Hits / Does not hit.
 
-### 4 — Change-impact index
+### 4. Change-impact index
 
-`effects/CONTEXT.md` is a catalog: "if you are changing X, open these cards." It does not copy waterfalls. If the index and a card disagree, fix the card.
+`effects/CONTEXT.md` is a lookup: for a change to X, the cards to open first. It summarises nothing the cards already say, and if it ever contradicts a card, the card is what gets fixed.
 
-Then walk it backwards. The index answers "I am changing X, what inside the tree moves." It does not answer "what outside the tree points in." Ask the owner (configs, issue trackers, agents, scheduled jobs) for absolute paths into the subject, and record each one on the card it lands on. These consumers break silently: nothing in the tree references them, so no card names them until you go looking.
+Then walk in the other direction. The index answers "what inside the tree moves if I change X", not "what outside the tree depends on it". Ask the owner what outside the tree reaches into it by absolute path (configuration files, issue trackers, agents, scheduled jobs), and note each one on the card it touches. These break without warning: nothing inside the tree refers to them, so no card mentions them until someone goes looking.
 
-### 5 — Re-verify
+### 5. Re-verify
 
-After the first fill, check the load-bearing claims again (especially Hits / Does not hit). Wrong waterfalls are more expensive than missing cards.
+Once the first fill is done, check the claims everything depends on again, Hits / Does not hit above all. A wrong chain of effects costs more than a missing card.
 
-## Object card (required sections)
+## Object card sections
 
-1. One sentence: product name and code/file name if they differ
-2. Why this shape: the load-bearing why, not a field tour
-3. Shape: keys, constraints, or owning files, with citations
+1. A single sentence naming it as the product does and as the code or file does, where those differ
+2. Why this shape: the reason it has to be this way, not a list of its fields
+3. Shape: its keys, constraints or owning files, each with a citation
 4. Connected to: owns / owned-by / joins / looks-like-but-is-not
 5. If you change this: Hits / Does not hit
-6. Surfaces: who reads/writes (apps, agents, people, none)
-7. See: the source file; at most one as-built page
+6. Surfaces: what reads or writes it (apps, agents, people, nothing)
+7. See: the source file, plus one as-built page at most
 
-## Walk test (this form)
+## Walk test for this form
 
-A cold agent, no memory of the subject:
+Done by a fresh agent that knows nothing of the tree:
 
-1. Open the subject's entry file. Is the map one hop away?
-2. Open `map/AGENTS.md`. Can it say what the colliding names mean without opening a card?
-3. Open one object card. Does it cite source, state the why, and give a first-order waterfall?
-4. From `effects/CONTEXT.md`, can it name what a stated change hits and what it does not?
-5. Follow one `See` link. Does it land on source, not another essay?
-6. Does the entry file, a hub and one card stay under about 8,000 tokens?
+1. Can the map be reached in one hop from the tree's entry file?
+2. Does `map/AGENTS.md` alone explain the names that clash, with no card opened?
+3. In one object card, does it find a citation to source, the reason for the shape and the first-order effects?
+4. From `effects/CONTEXT.md`, can it say what a given change affects and what it does not?
+5. Does one `See` link lead to source rather than to another essay?
+6. Do the entry file, one hub and one card together stay under about 8,000 tokens?
 
-If a step fails, split or move files. Do not add a "how to read this map" novel.
+If a question fails, rearrange or divide files; a guide on how to read the map is not the answer.
 
-## Failure modes
+## How it goes wrong
 
-- Mapping FeatureRequests / aspiration as live. Ghost it.
-- Copying as-built behaviour into cards. Point at the file that owns it.
-- Empty process/effects folders.
-- Cards with no citations marked `verified`.
-- Slurping the whole `objects/` folder in a later session: the catalog exists so you do not.
-- An `effects/` index that only walks outward. What points INTO the tree from outside is invisible from inside it.
+- Recording feature requests and plans as live. Mark them ghost.
+- Copying what the code does into the cards. Link to the file responsible instead.
+- Empty `processes/` or `effects/` folders.
+- Cards marked `verified` with no citations.
+- A later session reading all of `objects/` at once: the catalog exists so nobody has to.
+- An `effects/` index that only looks outward from the change. Anything outside that depends on the tree is invisible from within.

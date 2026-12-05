@@ -1,0 +1,14 @@
+{
+  "name": "foldercraft",
+  "description": "foldercraft: give any folder a map an AI agent can follow.",
+  "owner": {
+    "name": "suriya-z"
+  },
+  "plugins": [
+    {
+      "name": "foldercraft",
+      "source": "./",
+      "description": "Give a folder a map an AI agent can follow: /foldercraft:craft designs a new workspace, /foldercraft:recraft reorganises one you already have."
+    }
+  ]
+}
